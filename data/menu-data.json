@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Pizza",
+    "description": "Cheesy, hot, and loaded Pizza with fresh toppings.",
+    "price": "₹299",
+    "image": "Imeges/pizza.jpg",
+    "alt": "pizza"
+  },
+  {
+    "name": "Pasta",
+    "description": "Creamy pasta tossed in rich Italian sauce.",
+    "price": "₹199",
+    "image": "Imeges/pasta 2.jpg",
+    "alt": "Pasta"
+  },
+  {
+    "name": "Tacos",
+    "description": "Freshly made tacos to spice up your day.",
+    "price": "₹99",
+    "image": "Imeges/tacos.jpg",
+    "alt": "Tacos"
+  },
+  {
+    "name": "Burger",
+    "description": "Hot Spicy Chicken Burger.",
+    "price": "₹149",
+    "image": "Imeges/burger2.jpg",
+    "alt": "Burger"
+  },
+  {
+    "name": "Butter Chicken",
+    "description": "Creamy butter chicken to satisfy your cravings",
+    "price": "₹300",
+    "image": "Imeges/butter.jpg",
+    "alt": "Butter Chicken"
+  },
+  {
+    "name": "Hydrabadi Biryani",
+    "description": "Aromatic rice layered with tender spiced meat",
+    "price": "₹350",
+    "image": "Imeges/hydrabadi.jpg",
+    "alt": "Biryani"
+  },
+  {
+    "name": "Shahi paneer",
+    "description": "Royal paneer curry in creamy cashew gravy.",
+    "price": "₹280",
+    "image": "Imeges/shahi paneerr.jpg",
+    "alt": "shahi paneer"
+  },
+  {
+    "name": "Dal makhni",
+    "description": "A royal Punjabi delicacy, soulful & hearty.",
+    "price": "₹190",
+    "image": "Imeges/dal makhni.jpg",
+    "alt": "Dal Makhani"
+  },
+  {
+    "name": "Paneer lababdar",
+    "description": "Paneer cooked in a mildly spiced tomato and cashew gravy.",
+    "price": "₹190",
+    "image": "Imeges/paneer lababdar.jpg",
+    "alt": "Paneer lababdar"
+  },
+  {
+    "name": "Masala dosa",
+    "description": "Crispy rice crepe filled with spiced potato masala.",
+    "price": "₹190",
+    "image": "Imeges/masala dosa.jpg",
+    "alt": "Masala dosa"
+  },
+  {
+    "name": "Idly",
+    "description": "Soft steamed rice cakes served with chutney and sambar.",
+    "price": "₹190",
+    "image": "Imeges/idly.jpg",
+    "alt": "Idly"
+  },
+  {
+    "name": "Malai kofta",
+    "description": "Soft dumplings in a creamy, rich tomato-based gravy.",
+    "price": "₹190",
+    "image": "Imeges/malai kofta 2.jpg",
+    "alt": "Malai kofta"
+  }
+]

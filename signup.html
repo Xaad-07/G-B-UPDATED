@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="all.css">
+    <style>
+        body{
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+        .container{
+            width: 380px;
+            margin: 80px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid black;
+        }
+        h2{
+            text-align: center;
+            background: #242629;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border: none;
+            border-bottom: 2px solid orange;
+            background: transparent;
+            outline: none;
+        }
+        button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: orange;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover{
+            background: darkorange;
+        }
+        .login-link{
+            text-align: center;
+            margin-top: 10px;
+        }
+        .login-link a{
+            color: blue;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+    <!-- jQuery CDN + app script -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="scripts/app.js"></script>
+</head>
+<body data-page="signup">
+
+<nav>   <!--Nav bar starts here -->
+        <div class="navbar">
+       <a href="index.html" class="logo">Grills&bun </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="login.html">Login</a>
+            <a href="Tbl.html">Table Booking</a>
+        </div>
+        </div>
+     </nav>   <!--Nav bar ends here -->
+
+<div class="container">
+    <h2>Signup</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+    <input type="password" id="cpassword" placeholder="Confirm Password">
+    <input type="text" id="mobile" placeholder="Enter Mobile No">
+
+    <button id="signupBtn" onclick="signup()">Signup</button>
+
+    <div class="login-link">
+        Already have an account? <a href="login.html">Login</a>
+    </div>
+</div>
+
+<footer>
+    <div style="text-align: center; padding: 20px; background-color: black; color: white;">
+        <p><strong>Grill & Bun London</strong></p>
+        <p>221B Baker Street, London, UK</p>
+        <p>Mobile: +44 20 7946 0958 | Email: london@grillbun.com</p>
+        <p>&copy; 2025 Grill & Bun. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+function signup(){
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let pass = document.getElementById("password").value.trim();
+    let cpass = document.getElementById("cpassword").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+
+    // NAME VALIDATION (A–Z only)
+    if(!/^[A-Za-z ]+$/.test(name)){
+        alert("Name must contain only letters");
+        return;
+    }
+
+    // EMAIL VALIDATION
+    if(!/^[A-Za-z]+@[A-Za-z]+\.[A-Za-z]{2,}$/.test(email)){
+        alert("Invalid Email Format");
+        return;
+    }
+
+    // PASSWORD VALIDATION
+    if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}$/.test(pass)){
+        alert("Password must contain 1 uppercase, 1 lowercase, 1 special character, and minimum 8 characters");
+        return;
+    }
+
+    // CONFIRM PASSWORD
+    if(pass !== cpass){
+        alert("Passwords do not match");
+        return;
+    }
+
+    // MOBILE NUMBER VALIDATION
+    if(!/^[0-9]{10}$/.test(mobile)){
+        alert("Mobile number must be exactly 10 digits");
+        return;
+    }
+
+    alert("Signup Successful!");
+}
+</script>
+
+</body>
+</html>

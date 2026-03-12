@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table Booking</title>
+    <link rel="stylesheet" href="all.css">
+    <style>
+        body{
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+        nav .navbar{
+            display: flex;
+            justify-content: space-between;
+            background-color: #242629;
+            padding: 10px 20px;
+            align-items: center;
+        }
+        nav .navbar .logo{
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 20px;
+        }
+        nav .nav-links a{
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        nav .nav-links a:hover{
+            color: #ff6347;
+        }
+        .container{
+            width: 390px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid black;
+        }
+        h2{
+            text-align: center;
+            background: #242629;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border: none;
+            border-bottom: 2px solid orange;
+            background: transparent;
+            outline: none;
+        }
+        button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: orange;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover{
+            background: darkorange;
+        }
+        footer{
+            text-align: center;
+            padding: 20px;
+            background-color: black;
+            color: white;
+            margin-top: 50px;
+        }
+
+        .navbar {
+            background-color: black;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-left: 5px;
+            text-decoration: none;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin: 25px;
+            font-weight: bold;
+            font-size: 18px;
+            padding-right: 10px;
+        }
+        .navbar a:hover {
+            color: #ff6347;
+            text-decoration: none;
+        }
+    </style>
+    <!-- jQuery CDN + app script -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="scripts/app.js"></script>
+</head>
+<body data-page="table">
+
+<!-- Navbar -->
+<nav>
+    <div class="navbar">
+        <a href="index.html" class="logo">Grills & Bun</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="login.html">Login</a>
+            <a href="Tbl.html">Table Booking</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h2>Book a Table</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="email" placeholder="Enter Email">
+    <input type="text" id="mobile" placeholder="Enter Mobile No">
+    <input type="number" id="guests" min="1" max="20" placeholder="Number of Guests">
+    <input type="date" id="date" placeholder="Select Date">
+    <input type="time" id="time" placeholder="Select Time">
+
+    <button id="bookBtn" onclick="bookTable()">Book Table</button>
+</div>
+
+<footer>
+    <div style="text-align: center; padding: 20px; background-color: black; color: white;">
+        <p><strong>Grill & Bun London</strong></p>
+        <p>221B Baker Street, London, UK</p>
+        <p>Mobile: +44 20 7946 0958 | Email: london@grillbun.com</p>
+        <p>&copy; 2025 Grill & Bun. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+function bookTable() {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let guests = document.getElementById("guests").value.trim();
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+
+    // NAME VALIDATION (A–Z only)
+    if(!/^[A-Za-z ]+$/.test(name)){
+        alert("Name must contain only letters A-Z or a-z");
+        return;
+    }
+
+    // EMAIL VALIDATION
+    if(!/^[A-Za-z]+@[A-Za-z]+\.[A-Za-z]{2,}$/.test(email)){
+        alert("Invalid Email Format");
+        return;
+    }
+
+    // MOBILE NUMBER VALIDATION
+    if(!/^[0-9]{10}$/.test(mobile)){
+        alert("Mobile number must be exactly 10 digits");
+        return;
+    }
+
+    // GUESTS VALIDATION
+    if(guests === "" || guests < 1 || guests > 20){
+        alert("Number of guests must be between 1 and 20");
+        return;
+    }
+
+    // DATE VALIDATION
+    let today = new Date().toISOString().split('T')[0];
+    if(date === "" || date < today){
+        alert("Please select a valid date");
+        return;
+    }
+
+    // TIME VALIDATION
+    if(time === ""){
+        alert("Please select a valid time");
+        return;
+    }
+
+    alert("Table booked successfully!");
+}
+</script>
+
+</body>
+</html>

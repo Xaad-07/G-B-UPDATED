@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="all.css">
+    <style>
+        body{
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+        .container{
+            width: 380px;
+            margin: 80px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid black;
+        }
+        h2{
+            text-align: center;
+            background: #242629;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            border: none;
+            border-bottom: 2px solid orange;
+            background: transparent;
+            outline: none;
+        }
+        button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: orange;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover{
+            background: darkorange;
+        }
+    </style>
+    <!-- jQuery CDN + app script -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="scripts/app.js"></script>
+</head>
+
+<body data-page="login">
+
+    <nav>   <!--Nav bar starts here -->
+        <div class="navbar">
+       <a href="index.html" class="logo">Grills&bun </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="signup.html">Sign Up</a>
+            <a href="login.html">Login</a>
+            <a href="Tbl.html">Table Booking</a>
+        </div>
+        </div>
+     </nav>   <!--Nav bar ends here -->
+
+<div class="container">
+    <h2>Login</h2>
+
+    <input type="text" id="user" placeholder="Email or Mobile No">
+    <input type="password" id="password" placeholder="Password">
+
+    <button id="loginBtn" onclick="login()">Login</button>
+</div>
+
+<footer>
+    <div style="text-align: center; padding: 20px; background-color: black; color: white;">
+        <p><strong>Grill & Bun London</strong></p>
+        <p>221B Baker Street, London, UK</p>
+        <p>Mobile: +44 20 7946 0958 | Email: london@grillbun.com</p>
+        <p>&copy; 2025 Grill & Bun. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+function login(){
+    let user = document.getElementById("user").value.trim();
+    let pass = document.getElementById("password").value.trim();
+
+    // USERNAME VALIDATION (email OR 10-digit mobile)
+    let validEmail = /^[A-Za-z]+@[A-Za-z]+\.[A-Za-z]{2,}$/.test(user);
+    let validMobile = /^[0-9]{10}$/.test(user);
+
+    if(!validEmail && !validMobile){
+        alert("Enter valid Email or 10-digit Mobile No");
+        return;
+    }
+
+    // PASSWORD CHECK
+    if(pass.length < 8){
+        alert("Invalid Password");
+        return;
+    }
+
+    alert("Login Successful!");
+}
+</script>
+
+</body>
+</html>
